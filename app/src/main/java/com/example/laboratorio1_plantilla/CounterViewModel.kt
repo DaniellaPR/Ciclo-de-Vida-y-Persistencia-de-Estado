@@ -1,15 +1,22 @@
-package com.example.funcionallab
+package com.example.laboratorio1_plantilla
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 class CounterViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel() {
-    // counter_key es la clave para persistencia en disco si la RAM se llena
-    private val _count = savedStateHandle.getMutableStateFlow("counter_key", 0)
-    val count = _count.asStateFlow()
+
+    // counter_key es la clave para la persistencia
+    private val COUNTER_KEY = "counter_key"
+
+    // La función correcta en Android es getStateFlow (no getMutableStateFlow)
+    val count: StateFlow<Int> = savedStateHandle.getStateFlow(COUNTER_KEY, 0)
 
     fun increment() {
-        _count.value++
+        // Para actualizar el contador, leemos el valor del SavedStateHandle...
+        val currentValue = savedStateHandle.get<Int>(COUNTER_KEY) ?: 0
+
+        // ...y lo guardamos de nuevo. Esto hace que el StateFlow se actualice automáticamente
+        savedStateHandle[COUNTER_KEY] = currentValue + 1
     }
 }

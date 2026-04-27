@@ -5,11 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.funcionallab"
+    // CAMBIO VITAL: El namespace debe coincidir con la carpeta de tus archivos .kt
+    namespace = "com.example.laboratorio1_plantilla"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.funcionallab"
+        // También cambiamos el ID de la aplicación para que sea consistente
+        applicationId = "com.example.laboratorio1_plantilla"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -58,4 +60,7 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    // Esta librería es la que habilita 'getMutableStateFlow' y 'viewModel()'
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 }

@@ -1,4 +1,4 @@
-package com.example.funcionallab
+package com.example.laboratorio1_plantilla
 
 import android.os.Bundle
 import android.util.Log
@@ -6,7 +6,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.* // Importa getValue y collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -20,17 +20,26 @@ class MainActivity : ComponentActivity() {
         Log.d(TAG, "onCreate: Iniciado")
 
         setContent {
-            // El ViewModel se encarga de que el dato no se borre al rotar
+            // Obtenemos el ViewModel. Si están en el mismo package, se reconoce solo.
             val viewModel: CounterViewModel = viewModel()
+
+            // collectAsState() requiere import androidx.compose.runtime.collectAsState
+            // 'by' requiere import androidx.compose.runtime.getValue
             val count by viewModel.count.collectAsState()
 
-            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {
                 Column(
                     modifier = Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(text = "Contador Seguro: $count", style = MaterialTheme.typography.headlineLarge)
+                    Text(
+                        text = "Contador Seguro: $count",
+                        style = MaterialTheme.typography.headlineLarge
+                    )
                     Spacer(modifier = Modifier.height(16.dp))
                     Button(onClick = { viewModel.increment() }) {
                         Text("Incrementar")
@@ -40,7 +49,6 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    // Callbacks del Ciclo de Vida para el informe
     override fun onStart() { super.onStart(); Log.d(TAG, "onStart") }
     override fun onResume() { super.onResume(); Log.d(TAG, "onResume") }
     override fun onPause() { super.onPause(); Log.d(TAG, "onPause") }
